@@ -91,7 +91,7 @@ dotnet --version
 
 После запуска на экране появится главное меню.
 
-![Главное меню программы](../screenshots/01-main-menu.png)
+![Главное меню программы](screenshots/01-main-menu.png)
 *Рис. 1 — Главное меню программы TaskManager*
 
 ---
