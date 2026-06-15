@@ -1,0 +1,131 @@
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  УЧАСТНИКИ (Lifelines)                          -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <!-- Пользователь -->
+    <mxCell id="10" value="Пользователь" style="shape=mxgraph.uml.actor;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="60" y="40" width="60" height="80" as="geometry" />
+    </mxCell>
+    <mxCell id="11" style="endArrow=none;dashed=1;strokeColor=#6c8ebf;" edge="1" source="10" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="90" y="120" /><mxPoint x="90" y="780" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- ConsoleUi -->
+    <mxCell id="20" value="ConsoleUi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9673a6;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="260" y="40" width="120" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="21" style="endArrow=none;dashed=1;strokeColor=#9673a6;" edge="1" source="20" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="320" y="80" /><mxPoint x="320" y="780" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- TaskService -->
+    <mxCell id="30" value="TaskService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="510" y="40" width="120" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="31" style="endArrow=none;dashed=1;strokeColor=#d6b656;" edge="1" source="30" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="570" y="80" /><mxPoint x="570" y="780" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- TaskRepository -->
+    <mxCell id="40" value="TaskRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="760" y="40" width="130" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="41" style="endArrow=none;dashed=1;strokeColor=#82b366;" edge="1" source="40" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="825" y="80" /><mxPoint x="825" y="780" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- FileStorage -->
+    <mxCell id="50" value="FileStorage&#xa;(File.WriteAllText)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="1010" y="40" width="150" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="51" style="endArrow=none;dashed=1;strokeColor=#b85450;" edge="1" source="50" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1085" y="80" /><mxPoint x="1085" y="780" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  СООБЩЕНИЯ                                      -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <!-- 1. Пользователь вводит "4" (добавить задачу) -->
+    <mxCell id="100" value="Ввод команды «4» (добавить задачу)" style="endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=11;" edge="1" source="10" target="20" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="90" y="160" /><mxPoint x="320" y="160" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 2. ConsoleUi запрашивает заголовок -->
+    <mxCell id="101" value="Запрос: «Заголовок:»" style="endArrow=open;strokeColor=#9673a6;fontSize=11;dashed=1;" edge="1" source="20" target="10" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="320" y="200" /><mxPoint x="90" y="200" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 3. Пользователь вводит заголовок -->
+    <mxCell id="102" value="Ввод заголовка «Сдать отчёт»" style="endArrow=block;endFill=1;strokeColor=#6c8ebf;fontSize=11;" edge="1" source="10" target="20" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="90" y="240" /><mxPoint x="320" y="240" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 4. ConsoleUi → TaskService.CreateTask -->
+    <mxCell id="103" value="CreateTask(«Сдать отчёт», null, «15.07.2025»)" style="endArrow=block;endFill=1;strokeColor=#d6b656;fontSize=11;" edge="1" source="20" target="30" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="320" y="310" /><mxPoint x="570" y="310" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 5. TaskService валидирует дату -->
+    <mxCell id="104" value="Валидация: парсинг даты «15.07.2025»" style="endArrow=none;strokeColor=#d6b656;fontSize=10;fontStyle=2;" edge="1" source="30" target="30" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="570" y="350" /><mxPoint x="630" y="350" /><mxPoint x="630" y="370" /><mxPoint x="570" y="370" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 6. TaskService → TaskRepository.Add -->
+    <mxCell id="105" value="Add(«Сдать отчёт», null, 15.07.2025)" style="endArrow=block;endFill=1;strokeColor=#82b366;fontSize=11;" edge="1" source="30" target="40" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="570" y="400" /><mxPoint x="825" y="400" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 7. TaskRepository создаёт TaskItem -->
+    <mxCell id="106" value="new TaskItem { Id=1, Title=«Сдать отчёт», ... }" style="endArrow=none;strokeColor=#82b366;fontSize=10;fontStyle=2;" edge="1" source="40" target="40" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="825" y="440" /><mxPoint x="900" y="440" /><mxPoint x="900" y="460" /><mxPoint x="825" y="460" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 8. TaskRepository → FileStorage.SaveToFile -->
+    <mxCell id="107" value="File.WriteAllText(«tasks.json», json)" style="endArrow=block;endFill=1;strokeColor=#b85450;fontSize=11;" edge="1" source="40" target="50" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="825" y="500" /><mxPoint x="1085" y="500" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 9. FileStorage → TaskRepository: OK -->
+    <mxCell id="108" value="OK (файл записан)" style="endArrow=open;strokeColor=#b85450;fontSize=11;dashed=1;" edge="1" source="50" target="40" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1085" y="540" /><mxPoint x="825" y="540" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 10. TaskRepository → TaskService: TaskItem -->
+    <mxCell id="109" value="TaskItem (id=1)" style="endArrow=open;strokeColor=#82b366;fontSize=11;dashed=1;" edge="1" source="40" target="30" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="825" y="580" /><mxPoint x="570" y="580" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 11. TaskService → ConsoleUi: TaskItem -->
+    <mxCell id="110" value="TaskItem (id=1)" style="endArrow=open;strokeColor=#d6b656;fontSize=11;dashed=1;" edge="1" source="30" target="20" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="570" y="620" /><mxPoint x="320" y="620" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- 12. ConsoleUi → Пользователь: подтверждение -->
+    <mxCell id="111" value="«✓ Задача добавлена: [1] Сдать отчёт»" style="endArrow=open;strokeColor=#9673a6;fontSize=11;dashed=1;" edge="1" source="20" target="10" parent="1">
+      <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="320" y="660" /><mxPoint x="90" y="660" /></Array></mxGeometry>
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ПОДПИСИ НОМЕРОВ ШАГОВ                          -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <mxCell id="200" value="1" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="160" y="150" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="201" value="2" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="160" y="190" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="202" value="3" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="160" y="230" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="203" value="4" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="410" y="300" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="204" value="5" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="640" y="340" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="205" value="6" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="660" y="390" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="206" value="7" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="910" y="430" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="207" value="8" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="910" y="490" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="208" value="9" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="910" y="530" width="20" height="20" as="geometry" /></mxCell>
+    <mxCell id="209" value="10" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="660" y="570" width="22" height="20" as="geometry" /></mxCell>
+    <mxCell id="210" value="11" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="410" y="610" width="22" height="20" as="geometry" /></mxCell>
+    <mxCell id="211" value="12" style="text;fontSize=10;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;shape=mxgraph.basic.rect;" vertex="1" parent="1"><mxGeometry x="160" y="650" width="22" height="20" as="geometry" /></mxCell>
+
+  </root>
+</mxGraphModel>

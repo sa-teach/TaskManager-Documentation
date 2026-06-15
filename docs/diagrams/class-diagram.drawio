@@ -1,0 +1,105 @@
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  ИНТЕРФЕЙС: ITaskRepository                     -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <mxCell id="10" value="«interface»&#xa;ITaskRepository" style="text;html=1;strokeColor=#6c3691;fillColor=#e1d5e7;align=center;verticalAlign=middle;spacingTop=-2;fontSize=12;fontStyle=1;shape=mxgraph.uml.interface;" vertex="1" parent="1">
+      <mxGeometry x="600" y="40" width="280" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="11" value="+ GetAll() : IReadOnlyList&lt;TaskItem&gt;&#xa;+ GetActive() : IReadOnlyList&lt;TaskItem&gt;&#xa;+ GetCompleted() : IReadOnlyList&lt;TaskItem&gt;&#xa;+ FindById(id: int) : TaskItem?&#xa;+ Add(title: string, description: string?, dueDate: DateTime?) : TaskItem&#xa;+ Complete(id: int) : void&#xa;+ Delete(id: int) : void" style="text;html=1;strokeColor=#6c3691;fillColor=#f3e8ff;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="600" y="80" width="280" height="130" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  КЛАСС: TaskItem                                -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <mxCell id="20" value="TaskItem" style="text;html=1;strokeColor=#23445d;fillColor=#dae8fc;align=center;verticalAlign=middle;spacingTop=-2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="80" y="280" width="280" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="21" value="+ Id : int&#xa;+ Title : string&#xa;+ Description : string?&#xa;+ IsCompleted : bool&#xa;+ CreatedAt : DateTime&#xa;+ DueDate : DateTime?" style="text;html=1;strokeColor=#23445d;fillColor=#dae8fc;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="80" y="320" width="280" height="110" as="geometry" />
+    </mxCell>
+    <mxCell id="22" value="+ GetTruncatedTitle(maxLength: int) : string&#xa;+ IsOverdue() : bool&#xa;+ ToString() : string" style="text;html=1;strokeColor=#23445d;fillColor=#dae8fc;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="80" y="430" width="280" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  КЛАСС: TaskRepository                          -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <mxCell id="30" value="TaskRepository" style="text;html=1;strokeColor=#2d6a2d;fillColor=#d5e8d4;align=center;verticalAlign=middle;spacingTop=-2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="600" y="280" width="280" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="31" value="- _filePath : string&#xa;- _tasks : List&lt;TaskItem&gt;&#xa;- _nextId : int" style="text;html=1;strokeColor=#2d6a2d;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="600" y="320" width="280" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="32" value="+ TaskRepository(filePath: string)&#xa;+ GetAll() : IReadOnlyList&lt;TaskItem&gt;&#xa;+ GetActive() : IReadOnlyList&lt;TaskItem&gt;&#xa;+ GetCompleted() : IReadOnlyList&lt;TaskItem&gt;&#xa;+ FindById(id: int) : TaskItem?&#xa;+ Add(...) : TaskItem&#xa;+ Complete(id: int) : void&#xa;+ Delete(id: int) : void&#xa;- LoadFromFile() : List&lt;TaskItem&gt;&#xa;- SaveToFile() : void" style="text;html=1;strokeColor=#2d6a2d;fillColor=#d5e8d4;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="600" y="380" width="280" height="180" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  КЛАСС: TaskService                             -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <mxCell id="40" value="TaskService" style="text;html=1;strokeColor=#7a4400;fillColor=#ffe6cc;align=center;verticalAlign=middle;spacingTop=-2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="280" width="280" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="41" value="- _repository : ITaskRepository" style="text;html=1;strokeColor=#7a4400;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="320" width="280" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="42" value="+ TaskService(repository: ITaskRepository)&#xa;+ CreateTask(title, description, dueDateInput) : TaskItem&#xa;+ GetTasks(filter: string) : IReadOnlyList&lt;TaskItem&gt;&#xa;+ CompleteTask(id: int) : void&#xa;+ DeleteTask(id: int) : void&#xa;+ GetOverdueCount() : int" style="text;html=1;strokeColor=#7a4400;fillColor=#ffe6cc;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="350" width="280" height="120" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  КЛАСС: ConsoleUi                               -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <mxCell id="50" value="ConsoleUi" style="text;html=1;strokeColor=#4a0066;fillColor=#f3e8ff;align=center;verticalAlign=middle;spacingTop=-2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="560" width="280" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="51" value="- _service : TaskService" style="text;html=1;strokeColor=#4a0066;fillColor=#f3e8ff;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="600" width="280" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="52" value="+ ConsoleUi(service: TaskService)&#xa;+ Run() : void&#xa;- ShowMenu() : void&#xa;- ShowTasks(filter: string) : void&#xa;- AddTask() : void&#xa;- CompleteTask() : void&#xa;- DeleteTask() : void" style="text;html=1;strokeColor=#4a0066;fillColor=#f3e8ff;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Courier New;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="630" width="280" height="130" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!--  СВЯЗИ                                          -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+    <!-- TaskRepository реализует ITaskRepository (пунктир + пустой треугольник) -->
+    <mxCell id="60" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=0;dashed=1;strokeColor=#6c3691;fontSize=10;" edge="1" source="30" target="10" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="61" value="реализует" style="resizable=0;html=1;align=center;verticalAlign=bottom;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="60">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+    </mxCell>
+
+    <!-- TaskRepository содержит TaskItem (композиция — закрашенный ромб) -->
+    <mxCell id="62" style="edgeStyle=orthogonalEdgeStyle;endArrow=ERmany;startArrow=ERmandOne;startFill=1;endFill=0;strokeColor=#23445d;fontSize=10;" edge="1" source="30" target="20" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="63" value="хранит" style="resizable=0;html=1;align=center;verticalAlign=bottom;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="62">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+    </mxCell>
+
+    <!-- TaskService зависит от ITaskRepository (пунктир) -->
+    <mxCell id="64" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;dashed=1;strokeColor=#7a4400;fontSize=10;" edge="1" source="40" target="10" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="65" value="использует" style="resizable=0;html=1;align=center;verticalAlign=bottom;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="64">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+    </mxCell>
+
+    <!-- ConsoleUi зависит от TaskService -->
+    <mxCell id="66" style="edgeStyle=orthogonalEdgeStyle;endArrow=open;strokeColor=#4a0066;fontSize=10;" edge="1" source="50" target="40" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="67" value="использует" style="resizable=0;html=1;align=center;verticalAlign=bottom;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="66">
+      <mxGeometry x="-0.1" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+    </mxCell>
+
+  </root>
+</mxGraphModel>

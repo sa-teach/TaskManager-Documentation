@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!--
+      ДЕМОНСТРАЦИЯ ДЛЯ СТУДЕНТОВ:
+      Эта строка включает генерацию XML-файла документации при сборке.
+      После сборки рядом с TaskManager.dll появится TaskManager.xml —
+      именно его использует IntelliSense и DocFX.
+    -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!--
+      CS1591 — предупреждение "публичный член без XML-комментария".
+      Сейчас закомментировано намеренно: раскомментируй строку ниже,
+      чтобы увидеть предупреждения для нераздокументированных членов.
+      Это удобно для контроля покрытия документацией.
+    -->
+    <!-- <NoWarn>CS1591</NoWarn> -->
+
+  </PropertyGroup>
+
+</Project>

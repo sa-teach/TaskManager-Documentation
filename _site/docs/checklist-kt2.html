@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Чек-лист КТ2: архитектурный раздел и листинги | mysite </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Чек-лист КТ2: архитектурный раздел и листинги | mysite ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="mysite">
+            mysite
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="чек-лист-кт2-архитектурный-раздел-и-листинги">Чек-лист КТ2: архитектурный раздел и листинги</h1>
+
+<p>Проверь работу перед сдачей. Все пункты должны быть выполнены.</p>
+<hr>
+<h2 id="xml-комментарии">XML-комментарии</h2>
+<ul>
+<li>[ ] В файле <code>.csproj</code> добавлена строка <code>&lt;GenerateDocumentationFile&gt;true&lt;/GenerateDocumentationFile&gt;</code></li>
+<li>[ ] После сборки рядом с <code>.dll</code> появляется файл <code>.xml</code> с документацией</li>
+<li>[ ] Все <strong>публичные классы</strong> содержат <code>&lt;summary&gt;</code></li>
+<li>[ ] Все <strong>публичные интерфейсы</strong> содержат <code>&lt;summary&gt;</code></li>
+<li>[ ] Все <strong>публичные методы</strong> содержат <code>&lt;summary&gt;</code></li>
+<li>[ ] Все <strong>параметры</strong> публичных методов задокументированы через <code>&lt;param&gt;</code></li>
+<li>[ ] Все методы с возвращаемым значением содержат <code>&lt;returns&gt;</code></li>
+<li>[ ] Все методы, выбрасывающие исключения, содержат <code>&lt;exception cref=&quot;...&quot;&gt;</code></li>
+<li>[ ] Хотя бы один метод содержит <code>&lt;example&gt;</code> с примером кода</li>
+<li>[ ] Комментарии содержательны: объясняют <strong>почему</strong>, а не просто повторяют название</li>
+<li>[ ] Нет бесполезных комментариев вида <code>/// &lt;summary&gt; Метод GetTitle. &lt;/summary&gt;</code></li>
+</ul>
+<hr>
+<h2 id="диаграмма-классов">Диаграмма классов</h2>
+<ul>
+<li>[ ] Диаграмма создана в draw.io (файл <code>.drawio</code> сохранён)</li>
+<li>[ ] На диаграмме присутствуют <strong>все основные классы</strong> проекта</li>
+<li>[ ] Если есть интерфейсы — они показаны с пометкой <code>«interface»</code></li>
+<li>[ ] У каждого класса показаны <strong>атрибуты</strong> с типами и модификаторами (<code>+</code>, <code>-</code>, <code>#</code>)</li>
+<li>[ ] У каждого класса показаны <strong>методы</strong> с параметрами и возвращаемым типом</li>
+<li>[ ] Все <strong>связи между классами</strong> обозначены корректно:
+<ul>
+<li>[ ] Наследование — сплошная стрелка с пустым треугольником</li>
+<li>[ ] Реализация интерфейса — пунктирная стрелка с пустым треугольником</li>
+<li>[ ] Агрегация / композиция — линия с ромбом</li>
+<li>[ ] Зависимость — пунктирная стрелка</li>
+</ul>
+</li>
+<li>[ ] Исходный файл <code>.drawio</code> сохранён в папку <code>docs/diagrams/</code></li>
+<li>[ ] PNG-экспорт диаграммы сохранён в папку <code>docs/diagrams/</code></li>
+</ul>
+<hr>
+<h2 id="диаграмма-последовательности">Диаграмма последовательности</h2>
+<ul>
+<li>[ ] Диаграмма описывает конкретный сценарий (не всю программу целиком)</li>
+<li>[ ] Все участники (Lifeline) подписаны именами реальных классов/компонентов</li>
+<li>[ ] Каждое сообщение подписано: имя метода + параметры</li>
+<li>[ ] Синхронные сообщения — сплошные стрелки</li>
+<li>[ ] Возвращаемые значения — пунктирные стрелки в обратном направлении</li>
+<li>[ ] Исходный файл <code>.drawio</code> сохранён в папку <code>docs/diagrams/</code></li>
+<li>[ ] PNG-экспорт диаграммы сохранён в папку <code>docs/diagrams/</code></li>
+</ul>
+<hr>
+<h2 id="репозиторий">Репозиторий</h2>
+<ul>
+<li>[ ] Все файлы добавлены в git и запушены</li>
+<li>[ ] В папке <code>docs/diagrams/</code> есть <code>.drawio</code>-файлы (не только PNG)</li>
+<li>[ ] Диаграммы вставлены в <code>README.md</code> через <code>![alt](path)</code> или Mermaid</li>
+</ul>
+<hr>
+<h2 id="быстрая-проверка-в-visual-studio">Быстрая проверка в Visual Studio</h2>
+<ol>
+<li>Наведи курсор на любой публичный метод в другом файле — должна появиться всплывающая подсказка с <code>summary</code>, <code>param</code>, <code>returns</code>.</li>
+<li>Открой список ошибок и предупреждений (View → Error List). Не должно быть CS1591.</li>
+<li>Открой Solution Explorer — рядом с <code>.dll</code> должен быть <code>.xml</code>-файл.</li>
+</ol>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

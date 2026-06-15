@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Диаграммы проекта TaskManager (Mermaid) | mysite </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Диаграммы проекта TaskManager (Mermaid) | mysite ">
+      
+      
+      <link rel="icon" href="../../favicon.ico">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../logo.svg" alt="mysite">
+            mysite
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="диаграммы-проекта-taskmanager-mermaid">Диаграммы проекта TaskManager (Mermaid)</h1>
+
+<p>Этот файл содержит диаграммы в формате Mermaid.
+GitHub отрисовывает их автоматически — никаких дополнительных инструментов не нужно.
+Для локального предпросмотра используй <a href="https://mermaid.live">mermaid.live</a>.</p>
+<hr>
+<h2 id="диаграмма-классов">Диаграмма классов</h2>
+<pre><code class="lang-mermaid">classDiagram
+    class TaskItem {
+        +int Id
+        +string Title
+        +string? Description
+        +bool IsCompleted
+        +DateTime CreatedAt
+        +DateTime? DueDate
+        +GetTruncatedTitle(maxLength int) string
+        +IsOverdue() bool
+        +ToString() string
+    }
+
+    class ITaskRepository {
+        &lt;&lt;interface&gt;&gt;
+        +GetAll() IReadOnlyList~TaskItem~
+        +GetActive() IReadOnlyList~TaskItem~
+        +GetCompleted() IReadOnlyList~TaskItem~
+        +FindById(id int) TaskItem?
+        +Add(title string, description string?, dueDate DateTime?) TaskItem
+        +Complete(id int) void
+        +Delete(id int) void
+    }
+
+    class TaskRepository {
+        -string _filePath
+        -List~TaskItem~ _tasks
+        -int _nextId
+        +TaskRepository(filePath string)
+        +GetAll() IReadOnlyList~TaskItem~
+        +GetActive() IReadOnlyList~TaskItem~
+        +GetCompleted() IReadOnlyList~TaskItem~
+        +FindById(id int) TaskItem?
+        +Add(title string, description string?, dueDate DateTime?) TaskItem
+        +Complete(id int) void
+        +Delete(id int) void
+        -LoadFromFile() List~TaskItem~
+        -SaveToFile() void
+    }
+
+    class TaskService {
+        -ITaskRepository _repository
+        +TaskService(repository ITaskRepository)
+        +CreateTask(title string, description string?, dueDateInput string?) TaskItem
+        +GetTasks(filter string) IReadOnlyList~TaskItem~
+        +CompleteTask(id int) void
+        +DeleteTask(id int) void
+        +GetOverdueCount() int
+    }
+
+    class ConsoleUi {
+        -TaskService _service
+        +ConsoleUi(service TaskService)
+        +Run() void
+        -ShowMenu() void
+        -ShowTasks(filter string) void
+        -AddTask() void
+        -CompleteTask() void
+        -DeleteTask() void
+    }
+
+    ITaskRepository &lt;|.. TaskRepository : реализует
+    TaskRepository o-- TaskItem : хранит
+    TaskService ..&gt; ITaskRepository : использует
+    ConsoleUi --&gt; TaskService : использует
+</code></pre>
+<hr>
+<h2 id="диаграмма-последовательности-добавление-задачи">Диаграмма последовательности: добавление задачи</h2>
+<pre><code class="lang-mermaid">sequenceDiagram
+    actor User as Пользователь
+    participant UI as ConsoleUi
+    participant SVC as TaskService
+    participant REPO as TaskRepository
+    participant FS as File System
+
+    User-&gt;&gt;UI: Ввод команды «4» (добавить)
+    UI--&gt;&gt;User: Запрос заголовка
+    User-&gt;&gt;UI: «Сдать отчёт»
+    UI--&gt;&gt;User: Запрос описания (Enter — пропустить)
+    User-&gt;&gt;UI: (пусто)
+    UI--&gt;&gt;User: Запрос срока (ДД.ММ.ГГГГ)
+    User-&gt;&gt;UI: «15.07.2025»
+
+    UI-&gt;&gt;SVC: CreateTask(&quot;Сдать отчёт&quot;, null, &quot;15.07.2025&quot;)
+    Note over SVC: Валидация: парсинг даты
+    SVC-&gt;&gt;REPO: Add(&quot;Сдать отчёт&quot;, null, 15.07.2025)
+    Note over REPO: new TaskItem { Id=1, ... }
+    REPO-&gt;&gt;FS: File.WriteAllText(&quot;tasks.json&quot;, json)
+    FS--&gt;&gt;REPO: OK
+    REPO--&gt;&gt;SVC: TaskItem (id=1)
+    SVC--&gt;&gt;UI: TaskItem (id=1)
+    UI--&gt;&gt;User: «✓ Задача добавлена: [1] Сдать отчёт»
+</code></pre>
+<hr>
+<h2 id="диаграмма-последовательности-запуск-программы-загрузка-данных">Диаграмма последовательности: запуск программы (загрузка данных)</h2>
+<pre><code class="lang-mermaid">sequenceDiagram
+    participant OS as ОС
+    participant P as Program.cs
+    participant REPO as TaskRepository
+    participant FS as File System
+
+    OS-&gt;&gt;P: Запуск процесса
+    P-&gt;&gt;REPO: new TaskRepository(&quot;tasks.json&quot;)
+    REPO-&gt;&gt;FS: File.Exists(&quot;tasks.json&quot;)?
+
+    alt Файл существует
+        FS--&gt;&gt;REPO: true
+        REPO-&gt;&gt;FS: File.ReadAllText(&quot;tasks.json&quot;)
+        FS--&gt;&gt;REPO: JSON-строка
+        Note over REPO: JsonSerializer.Deserialize()
+        REPO--&gt;&gt;P: Загружено N задач
+    else Файл не существует
+        FS--&gt;&gt;REPO: false
+        REPO--&gt;&gt;P: Пустой список
+    end
+
+    P-&gt;&gt;P: new TaskService(repository)
+    P-&gt;&gt;P: new ConsoleUi(service)
+    P-&gt;&gt;P: ui.Run()
+    Note over P: Основной цикл меню запущен
+</code></pre>
+<hr>
+<h2 id="flowchart-логика-команды-добавить-задачу">Flowchart: логика команды «добавить задачу»</h2>
+<pre><code class="lang-mermaid">flowchart TD
+    Start([Пользователь выбирает «4»]) --&gt; InputTitle[Ввод заголовка]
+    InputTitle --&gt; ValidTitle{Заголовок пустой?}
+    ValidTitle -- Да --&gt; ErrEmpty[Ошибка: заголовок не может быть пустым]
+    ErrEmpty --&gt; InputTitle
+
+    ValidTitle -- Нет --&gt; LenCheck{Длина &gt; 200?}
+    LenCheck -- Да --&gt; ErrLen[Ошибка: превышена максимальная длина]
+    ErrLen --&gt; InputTitle
+
+    LenCheck -- Нет --&gt; InputDesc[Ввод описания / Enter]
+    InputDesc --&gt; InputDate[Ввод срока ДД.ММ.ГГГГ / Enter]
+    InputDate --&gt; ValidDate{Дата введена?}
+
+    ValidDate -- Нет --&gt; CreateTask[TaskRepository.Add]
+    ValidDate -- Да --&gt; ParseDate{Формат корректен?}
+    ParseDate -- Нет --&gt; ErrDate[Ошибка: неверный формат даты]
+    ErrDate --&gt; InputDate
+    ParseDate -- Да --&gt; CreateTask
+
+    CreateTask --&gt; SaveFile[Сохранение в tasks.json]
+    SaveFile --&gt; ShowSuccess[«✓ Задача добавлена»]
+    ShowSuccess --&gt; End([Возврат в главное меню])
+</code></pre>
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
